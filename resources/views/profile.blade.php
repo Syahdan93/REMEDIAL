@@ -20,7 +20,7 @@
                         <input type="text" id="name" name="name" required value="{{ old('name',$user->name) }}">
                     </div>
                     <div class="form-group">
-                        <label for="email">Email Kampus</label>
+                        <label for="email">Email</label>
                         <input type="email" id="email" name="email" required value="{{ old('email',$user->email) }}">
                     </div>
                     <div class="grid-2">
@@ -40,7 +40,7 @@
 
                     <div class="grid-2">
                         <div class="form-group">
-                            <label for="password">Password baru (opsional)</label>
+                            <label for="password">Ganti Password</label>
                             <div class="password-wrap">
                                 <input type="password" id="password" name="password" minlength="6" placeholder="Kosongkan jika tidak ganti">
                                 <button type="button" class="btn-icon" data-toggle="password">👁️</button>
@@ -52,17 +52,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="foto">Foto Profil (jpg, jpeg, png)</label>
-                        <input type="file" id="foto" name="foto" accept="image/*">
-                        <div class="preview">
-                            @if($user->foto)
-                                <img id="preview-img" src="{{ asset('storage/'.$user->foto) }}" alt="Preview">
-                            @else
-                                <img id="preview-img" style="display:none" alt="Preview">
-                            @endif
-                        </div>
-                    </div>
+               
 
                     <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                 </form>
@@ -70,20 +60,6 @@
         </div>
     </div>
 
-    <aside>
-        <div class="card">
-            <div class="card-header"><h2>Ringkasan</h2></div>
-            <div class="card-body">
-                <ul class="list">
-                    <li><strong>Nama:</strong> {{ $user->name }}</li>
-                    <li><strong>NIM:</strong> {{ $user->nim }}</li>
-                    <li><strong>Email:</strong> {{ $user->email }}</li>
-                    <li><strong>Prodi:</strong> {{ $user->prodi ?? '—' }}</li>
-                    <li><strong>Angkatan:</strong> {{ $user->angkatan ?? '—' }}</li>
-                    <li><strong>Alamat:</strong> {{ $user->alamat ?? '—' }}</li>
-                </ul>
-            </div>
-        </div>
-    </aside>
+    
 </div>
 @endsection
